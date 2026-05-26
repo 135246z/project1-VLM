@@ -1,0 +1,10 @@
+numpy>=1.24
+opencv-python>=4.8
+Pillow>=10.0
+PyYAML>=6.0
+
+# Optional:
+# open3d>=0.18
+# lang-segment-anything>=0.1.0
+# pytest>=8.0
+

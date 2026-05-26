@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vlm-semantic-mapping"
+version = "0.1.0"
+description = "Offline open-vocabulary semantic mapping from RGB-D frames and SLAM poses."
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "opencv-python>=4.8",
+  "Pillow>=10.0",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+realsense = ["pyrealsense2>=2.55"]
+vis = ["open3d>=0.18"]
+vlm = [
+  "lang-sam @ git+https://github.com/luca-medeiros/lang-segment-anything.git",
+  "transformers>=4.44.2,<5",
+]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

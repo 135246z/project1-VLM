@@ -1,0 +1,16 @@
+scene_dir: data/scene_001
+output_dir: outputs
+prompt: "computer"
+
+detection:
+  backend: precomputed
+  box_threshold: 0.35
+  text_threshold: 0.25
+  max_image_side: 640
+
+mapping:
+  min_depth_m: 0.1
+  max_depth_m: 8.0
+  max_points_per_object: 5000
+  merge_distance_m: 0.3
+  min_mask_pixels: 20

@@ -1,0 +1,51 @@
+# build files
+build/
+devel/
+install/
+log/
+logs/
+cmake-build-*/
+*.o
+*.so
+*.a
+*.exe
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+*.egg-info/
+
+# ROS
+.bag
+*.bag
+*.db3
+
+# dataset / output
+data/
+datasets/
+output/
+outputs/
+results/
+checkpoints/
+weights/
+models/
+*.pth
+*.pt
+*.onnx
+*.ckpt
+
+# IDE
+.vscode/
+.idea/
+
+# system
+.DS_Store
+Thumbs.db
+
+# secrets
+.env
+*.key
+*.pem

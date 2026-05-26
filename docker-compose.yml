@@ -1,0 +1,69 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INSTALL_EXTRAS: dev
+    image: vlm-semantic-mapping:dev
+    user: "1000:1000"
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      HOME: /workspace
+    command: /bin/bash
+    tty: true
+    stdin_open: true
+
+  gpu:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BASE_IMAGE: pytorch/pytorch:2.4.1-cuda12.1-cudnn9-runtime
+        INSTALL_EXTRAS: dev,vlm
+    image: vlm-semantic-mapping:gpu
+    user: "1000:1000"
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      HOME: /workspace
+      HF_HOME: /workspace/models/huggingface
+      TORCH_HOME: /workspace/models/torch
+    command: /bin/bash
+    tty: true
+    stdin_open: true
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    profiles:
+      - gpu
+
+  d455:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INSTALL_EXTRAS: dev,realsense
+    image: vlm-semantic-mapping:d455
+    user: "1000:1000"
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - /dev/bus/usb:/dev/bus/usb
+    environment:
+      HOME: /workspace
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+    privileged: true
+    command: /bin/bash
+    tty: true
+    stdin_open: true
+    profiles:
+      - d455
